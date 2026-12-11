@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "author": "COMAGAN R ECE",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 467.4, "left": -141.2, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 460.8, "left": -292.76, "attrs": {} },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "matrix1",
+      "top": 106.2,
+      "left": -510.96,
+      "attrs": { "chain": "4" }
+    },
+    { "type": "wokwi-74hc595", "id": "sr1", "top": 277.2, "left": 351.04, "attrs": {} },
+    {
+      "type": "wokwi-microsd-card",
+      "id": "sd1",
+      "top": 707.63,
+      "left": 170.53,
+      "rotate": 270,
+      "attrs": {}
+    },
+    { "type": "board-mfrc522", "id": "rfid1", "top": 544.55, "left": 541.04, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 881.1,
+      "left": -128.4,
+      "rotate": 180,
+      "attrs": { "temperature": "33.3" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 159.6, "left": 503, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 159.6,
+      "left": 618.2,
+      "attrs": { "color": "limegreen" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 150,
+      "left": 560.6,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 264,
+      "left": 661.85,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 263.15,
+      "left": 576,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 264,
+      "left": 508.25,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:18", "bb1:50b.f", "cyan", [ "h0" ] ],
+    [ "esp:19", "bb1:35b.f", "blue", [ "h0" ] ],
+    [ "esp:23", "bb1:26b.f", "magenta", [ "h0" ] ],
+    [ "rfid1:SCK", "bb1:50b.g", "cyan", [ "h0" ] ],
+    [ "rfid1:MISO", "bb1:35b.i", "blue", [ "h0" ] ],
+    [ "rfid1:MOSI", "bb1:26b.h", "magenta", [ "h0" ] ],
+    [ "esp:GND.2", "bb1:tn.1", "black", [ "v0" ] ],
+    [ "esp:3V3", "bb1:tp.1", "red", [ "h0.15", "v-38.4", "h192" ] ],
+    [ "rfid1:3.3V", "bb1:tp.2", "red", [ "h96", "v-201.6", "h-729.6", "v19.2" ] ],
+    [ "rfid1:GND", "bb1:tn.2", "black", [ "h67.2", "v-163.2", "h-681.6" ] ],
+    [ "esp:26", "rfid1:RST", "green", [ "h-67.05", "v268.8", "h892.8", "v-19.2" ] ],
+    [ "esp:27", "rfid1:SDA", "green", [ "h-47.85", "v240", "h844.8", "v-38.4" ] ],
+    [ "sd1:CS", "esp:13", "green", [ "v-9.6", "h-547.14", "v-76.8" ] ],
+    [ "sd1:SCK", "bb1:50b.j", "cyan", [ "h-0.01", "v-86.4" ] ],
+    [ "sd1:DI", "bb1:26b.g", "magenta", [ "v-28.8", "h-115.29" ] ],
+    [ "sd1:DO", "bb1:35b.g", "blue", [ "v0" ] ],
+    [ "sd1:VCC", "bb1:tp.3", "red", [ "v-278.4", "h-201.46" ] ],
+    [ "sd1:GND", "bb1:tn.3", "black", [ "v-249.6", "h-278.29" ] ],
+    [ "matrix1:DIN", "bb1:26b.j", "magenta", [ "h0" ] ],
+    [ "esp:22", "matrix1:CS", "green", [ "h297.6", "v-163.2" ] ],
+    [ "matrix1:CLK", "bb1:50b.i", "cyan", [ "h0" ] ],
+    [ "matrix1:GND", "bb1:tn.4", "black", [ "h0" ] ],
+    [ "dht1:VCC", "bb1:tp.4", "red", [ "v0" ] ],
+    [ "dht1:GND", "bb1:tn.5", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "sr1:GND", "bb1:tn.10", "black", [ "v0" ] ],
+    [ "esp:GND.3", "bb1:tn.9", "black", [ "h0" ] ],
+    [ "sr1:DS", "esp:25", "green", [ "v20.4", "h-892.8", "v211.2" ] ],
+    [ "sr1:SHCP", "esp:32", "green", [ "v-37.2", "h-960", "v374.4" ] ],
+    [ "sr1:STCP", "esp:33", "green", [ "v-56.4", "h-883.2", "v278.4" ] ],
+    [ "sr1:OE", "bb1:tn.11", "black", [ "v0" ] ],
+    [ "sr1:MR", "bb1:tp.8", "red", [ "v-46.8", "h76.8" ] ],
+    [ "bb1:tp.5", "bb1:tp.6", "red", [ "v0" ] ],
+    [ "sr1:VCC", "bb1:tp.9", "red", [ "h-19.2", "v202.5" ] ],
+    [ "led1:A", "r3:1", "green", [ "v0" ] ],
+    [ "led3:A", "r2:1", "green", [ "v48", "h19.2" ] ],
+    [ "led2:A", "r1:1", "green", [ "v0" ] ],
+    [ "led1:C", "bb1:63t.a", "green", [ "v0" ] ],
+    [ "led3:C", "bb1:63t.b", "green", [ "v0" ] ],
+    [ "led2:C", "bb1:63t.c", "green", [ "v0" ] ],
+    [ "r3:2", "sr1:Q2", "green", [ "v37.2", "h-211.2" ] ],
+    [ "r2:2", "sr1:Q1", "green", [ "v57.25", "h-250.15" ] ],
+    [ "r1:2", "sr1:Q0", "green", [ "h-28.8", "v-48.35", "h-297.6" ] ],
+    [ "bb1:tn.8", "bb1:63t.d", "black", [ "v0" ] ],
+    [ "matrix1:V+", "esp:5V", "red", [ "h9.6", "v-38.4", "h-364.8", "v364.8" ] ]
+  ],
+  "dependencies": {}
+}
